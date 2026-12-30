@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>uFluidic Designer</title>
+    <meta name="description" content="Design a microfluidic chip in your browser: serpentine channels or well plates, with a matching heater plate, flow numbers and STL files to print." />
+    <meta name="theme-color" content="#1a1a24" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%231a1a24' stroke='%23f06030' stroke-width='3'/%3E%3Cpath d='M10 24V10q0-2 2-2t2 2v12q0 2 2 2t2-2V10q0-2 2-2t2 2v14' stroke='%23f06030' stroke-width='2.4' fill='none'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" />
+  </head>
+  <body>
+    <header>
+      <h1><span>uFluidic</span> Designer</h1>
+      <div>
+        <button id="undo" type="button">Undo</button>
+        <button id="redo" type="button">Redo</button>
+        <button id="share" type="button">Copy link</button>
+      </div>
+    </header>
+    <main id="view">
+      <div id="split"><label>Pull layers apart <input id="apart" type="range" min="0" max="12" step="0.25" value="3" /></label></div>
+      <div id="cameras"></div>
+      <p id="scale"><span>10 mm</span><i></i></p>
+      <p id="loading">Loading the 3D engine…</p>
+    </main>
+    <aside>
+      <section>
+        <div id="kinds">
+          <button type="button" data-kind="serpentine">Serpentine channel</button>
+          <button type="button" data-kind="wells">Well plate</button>
+        </div>
+        <h2>Presets</h2>
+        <div id="presets"></div>
+      </section>
+      <div id="problems" role="status"></div>
+      <section><h2>Chip</h2><div data-group="width length height cover"></div></section>
+      <section data-only="serpentine"><h2>Channel</h2><div data-group="channelWidth channelDepth wall passes port"></div></section>
+      <section data-only="wells"><h2>Wells</h2><div data-group="columns rows wellDiameter wellDepth pitch"></div></section>
+      <section><h2>Heater plate</h2><p id="heater-note"></p><div data-group="heater strip"></div></section>
+      <section data-only="serpentine"><h2>Flow</h2><div data-group="flow"></div><dl id="flow"></dl><p>For water at 20 °C.</p></section>
+      <section><h2>Sizes</h2><dl id="sizes"></dl></section>
+      <section>
+        <h2>Layers</h2>
+        <div id="layers"></div>
+        <h2>Download</h2>
+        <button id="zip" class="main" type="button">All parts (STL, zip)</button>
+        <div id="downloads"></div>
+      </section>
+      <footer>Built by <a href="https://github.com/jeffers97">Abdullah Jeffers</a>. <a href="https://github.com/jeffers97/microfluidic-chip-designer">Code and printing notes</a></footer>
+    </aside>
+    <p id="toast" role="status" hidden></p>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
